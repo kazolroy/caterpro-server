@@ -38,7 +38,7 @@ router.post("/", limiter, async (req, res) => {
     body: JSON.stringify({
       system_instruction: { parts: [{ text: `${rules}\n\nCATALOGUE:\n${JSON.stringify(data)}` }] },
       contents: messages.map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] })),
-      generationConfig: { temperature: 0.3, maxOutputTokens: 2048 },
+      generationConfig: { maxOutputTokens: 8192 },
     }),
     signal: AbortSignal.timeout(25000),
   })
