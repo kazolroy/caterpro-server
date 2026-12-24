@@ -1,9 +1,9 @@
 import { Router, urlencoded, type Request } from "express";
-import { Bookings } from "../config/db";
-import { env } from "../config/env";
-import { requireAuth, requireRole } from "../middleware/auth";
-import { failPayment, startPayment, verifyPayment } from "../services/payment";
-import { HttpError, oid } from "../utils/http";
+import { Bookings } from "../config/db.js";
+import { env } from "../config/env.js";
+import { requireAuth, requireRole } from "../middleware/auth.js";
+import { failPayment, startPayment, verifyPayment } from "../services/payment.js";
+import { HttpError, oid } from "../utils/http.js";
 
 const router = Router();
 

@@ -1,6 +1,6 @@
 import { MongoClient, ObjectId } from "mongodb";
-import { env } from "./env";
-import type { Booking, CateringPackage, Category, Notification, Review, Transaction, User } from "../types";
+import { env } from "./env.js";
+import type { Booking, CateringPackage, Category, Notification, Review, Transaction, User } from "../types.js";
 
 // One client per process so serverless invocations reuse the pool.
 const client = new MongoClient(env.mongoUri);

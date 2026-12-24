@@ -1,13 +1,13 @@
 import { Router } from "express";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
-import { Bookings, Categories, Packages, Transactions, Users } from "../config/db";
-import { requireAuth, requireRole } from "../middleware/auth";
-import { HttpError, oid, paging, parse } from "../utils/http";
-import { bookingSchema } from "../utils/schemas";
-import { findBookings } from "../services/bookings";
-import { publicMatch } from "../services/packages";
-import { notify } from "../services/notify";
+import { Bookings, Categories, Packages, Transactions, Users } from "../config/db.js";
+import { requireAuth, requireRole } from "../middleware/auth.js";
+import { HttpError, oid, paging, parse } from "../utils/http.js";
+import { bookingSchema } from "../utils/schemas.js";
+import { findBookings } from "../services/bookings.js";
+import { publicMatch } from "../services/packages.js";
+import { notify } from "../services/notify.js";
 
 const router = Router();
 router.use(requireAuth, requireRole("customer"));

@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import type { ObjectId } from "mongodb";
-import { Notifications, Users } from "../config/db";
-import { env } from "../config/env";
+import { Notifications, Users } from "../config/db.js";
+import { env } from "../config/env.js";
 
 const mailer = env.smtpUrl ? nodemailer.createTransport(env.smtpUrl) : null;
 

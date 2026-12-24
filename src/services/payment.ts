@@ -1,10 +1,10 @@
 import { randomBytes } from "node:crypto";
 import type { WithId } from "mongodb";
-import { env } from "../config/env";
-import { Bookings, Transactions } from "../config/db";
-import { HttpError } from "../utils/http";
-import { notify } from "./notify";
-import type { Booking, User } from "../types";
+import { env } from "../config/env.js";
+import { Bookings, Transactions } from "../config/db.js";
+import { HttpError } from "../utils/http.js";
+import { notify } from "./notify.js";
+import type { Booking, User } from "../types.js";
 
 /** Opens an SSLCommerz session for a completed, unpaid booking. */
 export async function startPayment(booking: WithId<Booking>, user: WithId<User>) {

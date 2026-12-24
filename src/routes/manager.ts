@@ -1,15 +1,15 @@
 import { Router } from "express";
 import { ObjectId, type Document } from "mongodb";
 import { z } from "zod";
-import { Bookings, Categories, Packages, Reviews, Transactions } from "../config/db";
-import { requireAuth, requireRole } from "../middleware/auth";
-import { HttpError, oid, paging, parse } from "../utils/http";
-import { packageSchema } from "../utils/schemas";
-import { findBookings } from "../services/bookings";
-import { withDetails } from "../services/packages";
-import { analytics } from "../services/analytics";
-import { notify } from "../services/notify";
-import type { BookingStatus } from "../types";
+import { Bookings, Categories, Packages, Reviews, Transactions } from "../config/db.js";
+import { requireAuth, requireRole } from "../middleware/auth.js";
+import { HttpError, oid, paging, parse } from "../utils/http.js";
+import { packageSchema } from "../utils/schemas.js";
+import { findBookings } from "../services/bookings.js";
+import { withDetails } from "../services/packages.js";
+import { analytics } from "../services/analytics.js";
+import { notify } from "../services/notify.js";
+import type { BookingStatus } from "../types.js";
 
 const router = Router();
 router.use(requireAuth, requireRole("manager"));

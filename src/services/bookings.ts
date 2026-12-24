@@ -1,5 +1,5 @@
 import type { Document } from "mongodb";
-import { Bookings } from "../config/db";
+import { Bookings } from "../config/db.js";
 
 const person = (from: string, as: string): Document[] => [
   { $lookup: { from: "user", localField: from, foreignField: "_id", as, pipeline: [{ $project: { name: 1, email: 1, image: 1, phone: 1, businessName: 1 } }] } },

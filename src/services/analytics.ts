@@ -1,5 +1,5 @@
 import type { Document } from "mongodb";
-import { Bookings } from "../config/db";
+import { Bookings } from "../config/db.js";
 
 const count = (cond: Document) => ({ $sum: { $cond: [cond, 1, 0] } });
 const paid = { $eq: ["$paymentStatus", "paid"] };

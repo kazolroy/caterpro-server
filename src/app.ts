@@ -1,16 +1,16 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import { env } from "./config/env";
-import { connectDB } from "./config/db";
-import { errorHandler, notFound } from "./middleware/error";
-import publicRoutes from "./routes/public";
-import accountRoutes from "./routes/account";
-import customerRoutes from "./routes/customer";
-import managerRoutes from "./routes/manager";
-import adminRoutes from "./routes/admin";
-import paymentRoutes from "./routes/payments";
-import assistantRoutes from "./routes/assistant";
+import { env } from "./config/env.js";
+import { connectDB } from "./config/db.js";
+import { errorHandler, notFound } from "./middleware/error.js";
+import publicRoutes from "./routes/public.js";
+import accountRoutes from "./routes/account.js";
+import customerRoutes from "./routes/customer.js";
+import managerRoutes from "./routes/manager.js";
+import adminRoutes from "./routes/admin.js";
+import paymentRoutes from "./routes/payments.js";
+import assistantRoutes from "./routes/assistant.js";
 
 const app = express();
 app.set("trust proxy", 1);

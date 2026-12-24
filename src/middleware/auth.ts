@@ -1,10 +1,10 @@
 import type { NextFunction, Request, Response } from "express";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { ObjectId, type WithId } from "mongodb";
-import { env } from "../config/env";
-import { Users } from "../config/db";
-import { HttpError } from "../utils/http";
-import type { Role, User } from "../types";
+import { env } from "../config/env.js";
+import { Users } from "../config/db.js";
+import { HttpError } from "../utils/http.js";
+import type { Role, User } from "../types.js";
 
 declare global {
   namespace Express {

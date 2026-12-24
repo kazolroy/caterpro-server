@@ -1,10 +1,10 @@
 import { Router } from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
-import { env } from "../config/env";
-import { Packages } from "../config/db";
-import { publicMatch, withDetails } from "../services/packages";
-import { HttpError, parse } from "../utils/http";
+import { env } from "../config/env.js";
+import { Packages } from "../config/db.js";
+import { publicMatch, withDetails } from "../services/packages.js";
+import { HttpError, parse } from "../utils/http.js";
 
 const router = Router();
 const limiter = rateLimit({ windowMs: 60_000, limit: 12, standardHeaders: true, legacyHeaders: false, message: { message: "Too many messages. Please wait a minute." } });

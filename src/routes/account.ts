@@ -1,12 +1,12 @@
 import { Router } from "express";
 import { z } from "zod";
-import { Bookings, Notifications, Packages, Reviews, Users, Wishlists } from "../config/db";
-import { requireAuth, requireRole } from "../middleware/auth";
-import { HttpError, oid, parse } from "../utils/http";
-import { partnerSchema, profileSchema } from "../utils/schemas";
-import { withDetails, publicMatch } from "../services/packages";
-import { bookingDetails } from "../services/bookings";
-import { notify } from "../services/notify";
+import { Bookings, Notifications, Packages, Reviews, Users, Wishlists } from "../config/db.js";
+import { requireAuth, requireRole } from "../middleware/auth.js";
+import { HttpError, oid, parse } from "../utils/http.js";
+import { partnerSchema, profileSchema } from "../utils/schemas.js";
+import { withDetails, publicMatch } from "../services/packages.js";
+import { bookingDetails } from "../services/bookings.js";
+import { notify } from "../services/notify.js";
 
 const router = Router();
 router.use(requireAuth);

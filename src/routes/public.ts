@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { ObjectId, type Document } from "mongodb";
-import { Categories, Packages, Reviews } from "../config/db";
-import { escapeRegex, HttpError, oid, paging } from "../utils/http";
-import { publicMatch, withDetails } from "../services/packages";
+import { Categories, Packages, Reviews } from "../config/db.js";
+import { escapeRegex, HttpError, oid, paging } from "../utils/http.js";
+import { publicMatch, withDetails } from "../services/packages.js";
 
 const router = Router();
 const activeManager = { $match: { "manager.status": "active" } };
