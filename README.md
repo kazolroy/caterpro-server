@@ -2,7 +2,7 @@
 
 REST API for **CaterPro**, a catering service management platform where customers book catering packages and pay after the event.
 
-**Live API:** _add your deployed URL_ · **Client repository:** _add link_
+**Live API:** https://caterpro-server-delta.vercel.app · **Client repository:** https://github.com/kazolroy/caterpro-client
 
 ## Key features
 - BetterAuth JWT verification through JWKS, role-based middleware (admin, manager, customer) and ownership checks
