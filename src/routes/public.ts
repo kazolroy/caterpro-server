@@ -13,7 +13,7 @@ router.get("/categories", async (_req, res) => {
 
 router.get("/packages", async (req, res) => {
   const { search, category, minPrice, maxPrice, sort, featured } = req.query as Record<string, string | undefined>;
-  const { page, limit, skip } = paging(req.query, 9);
+  const { page, limit, skip } = paging(req.query, 8);
   const match: Document = { ...publicMatch };
   if (search?.trim()) match.name = { $regex: escapeRegex(search.trim().slice(0, 80)), $options: "i" };
   if (category && ObjectId.isValid(category)) match.categoryId = new ObjectId(category);

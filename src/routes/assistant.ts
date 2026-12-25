@@ -16,7 +16,7 @@ const schema = z.object({
 const rules = `You are CaterPro Assistant for a catering marketplace in Bangladesh.
 Rules:
 - Recommend ONLY packages from the CATALOGUE JSON. Never invent packages, prices, dishes, discounts or date availability.
-- Total = pricePerPerson x guests (BDT). A package fits only if guests >= minGuests and total <= budget. If nothing fits, say so and show the closest option.
+- Total = pricePerPerson x guests (BDT). \`minGuests\` is ONLY a minimum (there is no maximum guest cap). A package fits if guests >= minGuests AND total <= budget. Always list ALL fitting packages with their exact calculation (pricePerPerson × guests = total BDT). If nothing fits, say so and show the closest option.
 - Availability for a date is decided by the catering manager after a booking request.
 - Booking flow: choose package, send request, manager accepts or rejects, preparation, service, completion, then full payment online via SSLCommerz. No advance, partial payment or negotiation.
 - Pending requests can be cancelled from the dashboard.
@@ -32,25 +32,31 @@ router.post("/", limiter, async (req, res) => {
     caterer: p.manager.businessName, about: p.shortDescription, info: p.additionalInfo,
     menu: p.menuItems.map((m: { name: string; category: string }) => `${m.name} (${m.category})`),
   }));
-  const reply = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${env.geminiModel}:generateContent`, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": env.geminiKey },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: `${rules}\n\nCATALOGUE:\n${JSON.stringify(data)}` }] },
-      contents: messages.map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] })),
-      generationConfig: { maxOutputTokens: 8192 },
-    }),
-    signal: AbortSignal.timeout(25000),
-  })
-    .then(async (r) => {
-      if (!r.ok) throw new Error(`Gemini ${r.status}: ${await r.text()}`);
-      return r.json() as Promise<{ candidates?: { content?: { parts?: { text?: string }[] } }[] }>;
+  const models = [...new Set([env.geminiModel, "gemini-3.5-flash-lite", "gemini-flash-lite-latest"])];
+  const body = JSON.stringify({
+    system_instruction: { parts: [{ text: `${rules}\n\nCATALOGUE:\n${JSON.stringify(data)}` }] },
+    contents: messages.map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] })),
+    generationConfig: { maxOutputTokens: 2048 },
+  });
+  let reply = "";
+  for (const model of models) {
+    reply = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": env.geminiKey },
+      body,
+      signal: AbortSignal.timeout(15000),
     })
-    .then((j) => j.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("").trim())
-    .catch((error) => {
-      console.error(error);
-      return "";
-    });
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`Gemini ${model} ${r.status}: ${await r.text()}`);
+        return r.json() as Promise<{ candidates?: { content?: { parts?: { text?: string }[] } }[] }>;
+      })
+      .then((j) => j.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("").trim() ?? "")
+      .catch((error) => {
+        console.error(error);
+        return "";
+      });
+    if (reply) break;
+  }
   if (!reply) throw new HttpError(502, "The assistant is busy right now. Please try again shortly.");
   res.json({ reply });
 });

@@ -21,7 +21,7 @@ export const env = {
       (process.env.SSLC_IS_LIVE === "true" ? "https://securepay.sslcommerz.com" : "https://sandbox.sslcommerz.com"),
   },
   geminiKey: process.env.GEMINI_API_KEY || "",
-  geminiModel: process.env.GEMINI_MODEL || "gemini-3.8-flash",
+  geminiModel: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
   smtpUrl: process.env.SMTP_URL || "",
   mailFrom: process.env.MAIL_FROM || "CaterPro <no-reply@caterpro.com>",
 };
